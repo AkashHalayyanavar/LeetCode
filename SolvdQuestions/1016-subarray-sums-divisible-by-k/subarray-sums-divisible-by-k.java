@@ -18,10 +18,10 @@ class Solution {
 
             // Use floorMod to get a positive reminder
             // Math.floorMod(-2, 6); // Returns 4
-            // or go with modulo twice: (prefixSum[i] + k) % k
-            int rem = Math.floorMod(prefixSum[i], k);
+            // or go with modulo twice: (prefixSum[i]%k + k) % k
+            // int rem = Math.floorMod(prefixSum[i], k);
 
-            // int rem =(prefixSum[i] + k) % k;
+            int rem =(prefixSum[i]%k + k) % k;
 
             count += mp.getOrDefault(rem, 0);
             mp.put(rem, mp.getOrDefault(rem, 0) + 1);
