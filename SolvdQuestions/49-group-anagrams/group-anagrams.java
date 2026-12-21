@@ -23,10 +23,12 @@ class Solution {
             }
         }
 
-        for (Map.Entry<String, List<String>> e: mp.entrySet()) {
-            result.add(e.getValue());
-        }
+        // for (Map.Entry<String, List<String>> e: mp.entrySet()) {
+        //     result.add(e.getValue());
+        // }
         
-        return result;
+        // return result;
+
+        return new ArrayList<>(mp.values());
     }
 }
