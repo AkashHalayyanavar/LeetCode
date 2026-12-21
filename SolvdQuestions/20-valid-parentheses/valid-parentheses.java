@@ -1,31 +1,33 @@
 class Solution {
     public boolean isValid(String s) {
-        Stack<Character> st = new Stack<>();
+        
+        Deque<Character> dq = new ArrayDeque<>();
 
-        for (Character ch: s.toCharArray()) {
-            Character top;
+        for (char ch: s.toCharArray()) {
             
-            switch (ch) {
-                case '(':
-                case '{':
-                case '[':
-                    st.push(ch);
-                    break;
-                case ')':
-                    if (st.isEmpty() || st.pop() != '(')
+            switch(ch) {
+                case '(', '{', '[' -> dq.push(ch);
+                
+                case ')' -> {
+                    if (dq.size() == 0 || dq.pop() != '(')
                         return false;
-                    break;
-                case '}':
-                    if (st.isEmpty() || st.pop() != '{')
+                } 
+
+                case '}' -> {
+                    if (dq.size() == 0 || dq.pop() != '{')
                         return false;
-                    break;
-                case ']':
-                    if (st.isEmpty() || st.pop() != '[')
+                } 
+
+                case ']' -> {
+                    if (dq.size() == 0 || dq.pop() != '[')
                         return false;
-                    break;
+                } 
+                    
             }
+
         }
 
-        return st.isEmpty();
+        return dq.size() == 0;
+
     }
 }
