@@ -4,22 +4,22 @@ class Solution {
         Deque<Character> dq = new ArrayDeque<>();
 
         for (char ch: s.toCharArray()) {
-            
+
             switch(ch) {
                 case '(', '{', '[' -> dq.push(ch);
                 
                 case ')' -> {
-                    if (dq.size() == 0 || dq.pop() != '(')
+                    if (dq.isEmpty() || dq.pop() != '(')
                         return false;
                 } 
 
                 case '}' -> {
-                    if (dq.size() == 0 || dq.pop() != '{')
+                    if (dq.isEmpty() || dq.pop() != '{')
                         return false;
                 } 
 
                 case ']' -> {
-                    if (dq.size() == 0 || dq.pop() != '[')
+                    if (dq.isEmpty() || dq.pop() != '[')
                         return false;
                 } 
                     
@@ -27,7 +27,7 @@ class Solution {
 
         }
 
-        return dq.size() == 0;
+        return dq.isEmpty();
 
     }
 }
