@@ -1,20 +1,32 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-    
-        Map<String, List<String>> map = new HashMap<>();
-        for (String s : strs) {
-            char[] chArr = new char[26];
-            for (char ch : s.toCharArray()) 
-                chArr[ch - 'a']++;
 
-            String keyStr = String.valueOf(chArr);
+        List<List<String>> result = new ArrayList<>();
+        Map<String, List<String>> mp = new HashMap<>();
 
-            if (!map.containsKey(keyStr)) 
-                map.put(keyStr, new ArrayList<>());
+        for (String str: strs) {
+
+            char[] chars = str.toCharArray();
+            //sort char array
+            Arrays.sort(chars);
+            String sortedStr = new String(chars);
             
-            map.get(keyStr).add(s);
+            
+            if (mp.containsKey(sortedStr)) {
+                List<String> list = mp.get(sortedStr);
+                list.add(str);
+            } else {
+                List<String> list = new ArrayList<>();
+                list.add(str);
+
+                mp.put(sortedStr, list);
+            }
+        }
+
+        for (Map.Entry<String, List<String>> e: mp.entrySet()) {
+            result.add(e.getValue());
         }
         
-        return new ArrayList<>(map.values());
+        return result;
     }
 }
