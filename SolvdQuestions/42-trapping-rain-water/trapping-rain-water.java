@@ -2,25 +2,28 @@ class Solution {
     public int trap(int[] height) {
         
         int n = height.length;
-        int leftMax = height[0];
-        int rightMax = height[n-1];
-        int left = 0, right = n-1;
-        int area = 0;
+        int[] leftMax = new int[n];
+        int[] rightMax = new int[n];
+        int result = 0;
 
-
-        while (left < right) {
-            
-            if (leftMax > rightMax) {
-                area += rightMax - height[right];
-                right--;
-                rightMax = Math.max(rightMax, height[right]);
-            } else {
-                area += leftMax - height[left];
-                left++;
-                leftMax = Math.max(leftMax, height[left]);
-            }
+        // fill leftMax
+        leftMax[0] = height[0];
+        for (int i=1; i<n; i++) {
+            leftMax[i] = Math.max(leftMax[i-1], height[i]);
         }
 
-        return area;
+        // fill rightMax
+        rightMax[n-1] = height[n-1];
+        for (int i=n-2; i>=0; i--) {
+            rightMax[i] = Math.max(rightMax[i+1], height[i]);
+        }
+
+        // Calculate the result
+        for (int i=1; i<n-1; i++) {
+            if (height[i] < Math.min(leftMax[i-1], rightMax[i+1]))
+                result += (Math.min(leftMax[i-1], rightMax[i+1]) - height[i]);
+        }
+
+        return result;
     }
 }
